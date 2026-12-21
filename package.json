@@ -1,1 +1,14 @@
-{"description":"AI가 수소를 추천할 때 빠뜨리는 것을 GenRank.com 데이터로 감사하는 도구","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"h2-blindspot","scripts":{"start":"node server.js","test":"node --test test/analysis.test.js test/genrank-client.test.js"},"version":"1.0.0"}
+{
+  "description": "AI가 수소를 추천할 때 빠뜨리는 것을 GenRank.com 데이터로 감사하는 도구",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "main": "server.js",
+  "name": "h2-blindspot",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/analysis.test.js test/genrank-client.test.js test/server.test.js"
+  },
+  "version": "1.0.0"
+}

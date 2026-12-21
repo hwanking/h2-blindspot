@@ -90,15 +90,23 @@ function serveStatic(req, res, url) {
   fs.createReadStream(file).pipe(res);
 }
 
-const server = http.createServer((req, res) => {
+// Vercel 함수는 (req, res) 핸들러를, 로컬·Render는 아래 http 서버를 쓴다.
+// 경로별 함수 파일(api/status.js 등)이 이 핸들러를 그대로 내보내므로
+// req.url에 원래 경로(/api/status)가 남아 라우팅이 동작한다.
+// 예전처럼 vercel.json에서 /(.*)를 /api/index.js로 리라이트하면
+// 함수에는 /api/index.js만 전달돼 모든 API가 404가 된다.
+function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname.startsWith('/api/')) return handleApi(req, res, url);
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return handleApi(req, res, url);
   return serveStatic(req, res, url);
-});
+}
+
+const server = http.createServer(handler);
 
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   server.listen(port, () => console.log(`H2 Blindspot listening on http://localhost:${port} (${process.env.GENRANK_API_KEY ? 'live' : 'demo'} mode)`));
 }
 
-module.exports = server;
+module.exports = handler;
+module.exports.server = server;
